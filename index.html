@@ -292,6 +292,12 @@
     overflow: hidden;
     border: 1px solid rgba(15, 42, 61, 0.1);
     background: var(--cream-050);
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .work-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(15, 42, 61, 0.14);
   }
   .work-photo {
     aspect-ratio: 4 / 3;
@@ -509,10 +515,10 @@
       <p>This spot is built for photos of your actual projects, storefronts, or clients — swap the placeholders below for real images to build trust fast.</p>
     </div>
     <div class="work-grid">
-      <div class="work-card">
+      <a class="work-card" href="cafe/index.html" target="_blank" rel="noopener" style="display:block;">
         <img class="work-photo" src="images/work-1.jpg" alt="Photo of a client's storefront" onerror="this.replaceWith(Object.assign(document.createElement('div'), {className: 'work-placeholder', innerHTML: '<span>images/work-1.jpg<br>1200×900px recommended</span>'}))">
-        <div class="work-caption"><h3>Local café</h3><p>One-page site, live in 12 days.</p></div>
-      </div>
+        <div class="work-caption"><h3>Local café ↗</h3><p>One-page site, live in 12 days.</p></div>
+      </a>
       <div class="work-card">
         <img class="work-photo" src="images/work-2.jpg" alt="Photo of a client's shop" onerror="this.replaceWith(Object.assign(document.createElement('div'), {className: 'work-placeholder', innerHTML: '<span>images/work-2.jpg<br>1200×900px recommended</span>'}))">
         <div class="work-caption"><h3>Hair salon</h3><p>Booking link + gallery, €15/month.</p></div>
