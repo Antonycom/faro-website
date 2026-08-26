@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daybreak Kitchen & Café — Breakfast, Brunch & Málaga Nights</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FFF7E0;
+    --butter: #FFE9A8;
+    --card: #FFFBF0;
+    --coffee: #3A2A1E;
+    --coffee-soft: #6B5645;
+    --coral: #E8734A;
+    --coral-dark: #C85A34;
+    --mint: #7FAE8E;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: var(--cream);
+    color: var(--coffee);
+    line-height: 1.55;
+  }
+  h1, h2, h3 { font-family: 'Fraunces', serif; color: var(--coffee); }
+  a { text-decoration: none; color: inherit; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 26px; }
+  .script { font-family: 'Caveat', cursive; }
+
+  /* Header */
+  header {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(255, 247, 224, 0.92);
+    backdrop-filter: blur(6px);
+    border-bottom: 2px solid var(--butter);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
+  .nav-links { display: flex; gap: 28px; font-weight: 600; font-size: 0.95rem; }
+  .nav-links a { color: var(--coffee-soft); transition: color .15s; }
+  .nav-links a:hover { color: var(--coral-dark); }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-weight: 700; font-size: 0.92rem;
+    padding: 11px 20px; border-radius: 999px;
+    background: var(--coral); color: #fff;
+    transition: transform .15s ease, background .15s ease;
+  }
+  .btn:hover { background: var(--coral-dark); transform: translateY(-1px); }
+
+  /* Hero */
+  .hero { padding: 56px 0 20px; text-align: center; }
+  .hero p.tagline { font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.8rem; color: var(--coral-dark); margin-top: 18px; }
+  .hero h1 { font-size: clamp(1.6rem, 3vw, 2rem); margin-top: 8px; color: var(--coffee-soft); font-weight: 500; }
+
+  /* Photo grid (illustrated, original) */
+  .grid-strip { padding: 34px 0 60px; }
+  .food-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 14px;
+  }
+  .food-tile {
+    border-radius: var(--radius);
+    background: var(--card);
+    border: 2px solid var(--butter);
+    display: flex; align-items: center; justify-content: center;
+    aspect-ratio: 4/3;
+    overflow: hidden;
+  }
+  .food-tile.tall { aspect-ratio: auto; grid-row: span 2; }
+  .food-tile svg { width: 78%; height: 78%; }
+
+  /* About */
+  .about { padding: 40px 0 70px; }
+  .about .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+  .about h2 { font-size: 1.9rem; margin-bottom: 16px; }
+  .about p { color: var(--coffee-soft); margin-bottom: 12px; }
+  .badge-row { display: flex; gap: 14px; margin-top: 22px; flex-wrap: wrap; }
+  .badge { background: var(--butter); border-radius: 999px; padding: 8px 16px; font-size: 0.85rem; font-weight: 600; color: var(--coffee); }
+
+  /* Menu */
+  .menu-section { background: var(--coffee); color: var(--cream); padding: 70px 0; }
+  .menu-section .section-head { text-align: center; margin-bottom: 44px; }
+  .menu-section .script { font-size: 2.2rem; color: var(--coral); display: block; }
+  .menu-section h2 { color: var(--cream); font-size: 1.7rem; margin-top: 4px; }
+  .menu-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; }
+  .menu-cat h3 { color: var(--coral); font-size: 1.05rem; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 18px; padding-bottom: 8px; border-bottom: 1px solid rgba(255,247,224,0.2); }
+  .menu-item { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+  .menu-item .desc { font-size: 0.85rem; color: rgba(255,247,224,0.6); margin-top: 2px; }
+  .menu-item .name { font-weight: 600; }
+  .menu-item .price { font-family: 'Fraunces', serif; color: var(--coral); white-space: nowrap; }
+
+  /* Footer / hours */
+  .footer-cta { padding: 60px 0; text-align: center; }
+  .hours { display: inline-flex; gap: 30px; margin: 24px 0 30px; flex-wrap: wrap; justify-content: center; font-size: 0.92rem; color: var(--coffee-soft); }
+  .hours strong { color: var(--coffee); }
+  footer { background: var(--butter); padding: 26px 0; text-align: center; font-size: 0.85rem; color: var(--coffee-soft); }
+
+  @media (max-width: 760px) {
+    .food-grid { grid-template-columns: 1fr 1fr; }
+    .food-tile.tall { grid-row: span 1; }
+    .about .wrap { grid-template-columns: 1fr; }
+    .menu-cols { grid-template-columns: 1fr; gap: 34px; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <svg width="150" height="52" viewBox="0 0 220 76" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="60" cy="38" rx="56" ry="34" fill="#FFFBF0" stroke="#3A2A1E" stroke-width="2"/>
+      <circle cx="60" cy="38" r="16" fill="#E8734A"/>
+      <circle cx="55" cy="34" r="2.4" fill="#3A2A1E"/>
+      <circle cx="66" cy="34" r="2.4" fill="#3A2A1E"/>
+      <path d="M52 42 Q60 48 68 42" stroke="#3A2A1E" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <g stroke="#3A2A1E" stroke-width="2" stroke-linecap="round">
+        <line x1="60" y1="10" x2="60" y2="2"/>
+        <line x1="38" y1="16" x2="32" y2="10"/>
+        <line x1="82" y1="16" x2="88" y2="10"/>
+      </g>
+      <text x="122" y="30" font-family="Fraunces, serif" font-weight="600" font-size="20" fill="#3A2A1E">Daybreak</text>
+      <text x="122" y="52" font-family="Fraunces, serif" font-weight="500" font-size="15" fill="#6B5645">Kitchen &amp; Café</text>
+    </svg>
+    <nav class="nav-links">
+      <a href="#food">Menu</a>
+      <a href="#about">About</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <a href="#visit" class="btn">Book a table</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="tagline">Breakfast · Brunch · Málaga Nights</p>
+    <h1>Slow mornings, good coffee, and a table that's always warm.</h1>
+  </div>
+</section>
+
+<section class="grid-strip" id="food">
+  <div class="wrap">
+    <div class="food-grid">
+      <div class="food-tile tall">
+        <img src="images/grid-1.jpg" alt="Churros with hot chocolate and coffee" style="width:100%;height:100%;object-fit:cover;">
+      </div>
+      <div class="food-tile">
+        <img src="images/grid-2.jpg" alt="Full breakfast skillet with eggs, sausage and bacon" style="width:100%;height:100%;object-fit:cover;">
+      </div>
+      <div class="food-tile">
+        <img src="images/grid-3.jpg" alt="Smash burger on a brioche bun" style="width:100%;height:100%;object-fit:cover;">
+      </div>
+      <div class="food-tile">
+        <img src="images/grid-4.jpg" alt="Sangria and white wine spritz with olives and chips" style="width:100%;height:100%;object-fit:cover;">
+      </div>
+      <div class="food-tile">
+        <img src="images/grid-5.jpg" alt="Breakfast sandwiches with egg, bacon and cheese" style="width:100%;height:100%;object-fit:cover;">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div>
+      <p class="script" style="font-size:1.6rem;color:var(--coral-dark);">Our story</p>
+      <h2>Started with one skillet and a very sunny window.</h2>
+      <p>Daybreak opened as a tiny breakfast counter — organic coffee, farm eggs, and produce from growers we actually know by name. We're still that same place, just with more chairs.</p>
+      <p>We serve breakfast all day, brunch specials every weekend, and on Friday & Saturday nights, we open the Málaga Menu — small plates with a local, coastal twist.</p>
+      <div class="badge-row">
+        <span class="badge">🥚 Farm-fresh eggs</span>
+        <span class="badge">☕ Locally roasted coffee</span>
+        <span class="badge">🌿 Outdoor terrace</span>
+      </div>
+    </div>
+    <div>
+      <svg viewBox="0 0 300 260" fill="none">
+        <rect x="20" y="20" width="260" height="220" rx="18" fill="#FFE9A8"/>
+        <circle cx="150" cy="120" r="70" fill="#FFFBF0" stroke="#3A2A1E" stroke-width="2"/>
+        <circle cx="150" cy="120" r="30" fill="#E8734A"/>
+        <path d="M140 116 Q150 122 160 116" stroke="#3A2A1E" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <circle cx="140" cy="108" r="3" fill="#3A2A1E"/>
+        <circle cx="160" cy="108" r="3" fill="#3A2A1E"/>
+        <g stroke="#C85A34" stroke-width="3" stroke-linecap="round">
+          <line x1="150" y1="34" x2="150" y2="18"/>
+          <line x1="100" y1="48" x2="88" y2="36"/>
+          <line x1="200" y1="48" x2="212" y2="36"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="menu-section" id="menu">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="script">Good things, simply made</span>
+      <h2>The Menu</h2>
+    </div>
+    <div class="menu-cols">
+      <div class="menu-cat">
+        <h3>Toasts & Small Plates</h3>
+        <div class="menu-item"><div><div class="name">Avocado & Tomato Toast</div><div class="desc">Rustic bread, olive oil, chili flakes</div></div><div class="price">€4.50</div></div>
+        <div class="menu-item"><div><div class="name">Sobrasada & Honey</div><div class="desc">Toasted brioche, local honey</div></div><div class="price">€4.00</div></div>
+        <div class="menu-item"><div><div class="name">Croque Daybreak</div><div class="desc">Ham, cheddar, béchamel, rustic bread</div></div><div class="price">€7.50</div></div>
+        <div class="menu-item"><div><div class="name">Golden Waffle</div><div class="desc">Whipped butter, warm syrup</div></div><div class="price">€5.50</div></div>
+      </div>
+      <div class="menu-cat">
+        <h3>Brunch Plates</h3>
+        <div class="menu-item"><div><div class="name">Eggs Málaga</div><div class="desc">Poached eggs, jamón, piquillo peppers, hollandaise</div></div><div class="price">€9.50</div></div>
+        <div class="menu-item"><div><div class="name">Sunrise Skillet</div><div class="desc">Two eggs, sausage, hash browns, tomato, toast</div></div><div class="price">€11.00</div></div>
+        <div class="menu-item"><div><div class="name">Spinach & Goat's Cheese Frittata</div><div class="desc">Baked eggs, mushroom, herbs</div></div><div class="price">€6.50</div></div>
+        <div class="menu-item"><div><div class="name">Steak & Eggs</div><div class="desc">Sirloin, two eggs, mushroom, tomato</div></div><div class="price">€13.00</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="footer-cta" id="visit">
+  <div class="wrap">
+    <h2>Come say hello.</h2>
+    <div class="hours">
+      <span><strong>Breakfast & Brunch</strong> — every day, 8:00–15:00</span>
+      <span><strong>Málaga Nights</strong> — Fri & Sat, 19:00–23:00</span>
+    </div>
+    <br>
+    <a href="#" class="btn">Reserve a table</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Daybreak Kitchen & Café — a fictional example built by Faro Web Studio
+  </div>
+</footer>
+
+</body>
+</html>
